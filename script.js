@@ -419,4 +419,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // NOTE: All custom animation classes like 'revealed', 'slide-in-up', 'milestone-active', 'pulse-reveal'
 // must be defined in style.css for visual effect.
+/* ---------- Mobile Optimization for Before/After Carousel ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  const comparisonSection = document.querySelector("#comparison");
+  if (comparisonSection) {
+    const slides = comparisonSection.querySelectorAll(".comparison-slide");
 
+    // Adjust layout when screen is small
+    const adjustCarouselLayout = () => {
+      if (window.innerWidth <= 768) {
+        slides.forEach(slide => {
+          slide.style.width = "100%";
+          slide.style.display = "flex";
+          slide.style.flexDirection = "column";
+          slide.style.alignItems = "center";
+        });
+      } else {
+        slides.forEach(slide => {
+          slide.style.width = "";
+          slide.style.display = "";
+          slide.style.flexDirection = "";
+          slide.style.alignItems = "";
+        });
+      }
+    };
+
+    adjustCarouselLayout();
+    window.addEventListener("resize", adjustCarouselLayout);
+
+    // Tap to scroll to tapped thumbnail
+    comparisonSection.querySelectorAll(".thumbnail-placeholder").forEach(img => {
+      img.addEventListener("click", (e) => {
+        img.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  }
+});
