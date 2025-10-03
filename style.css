@@ -803,3 +803,78 @@ h1, h2, h3 {
 /* Projects Section Specifics */
 .projects-carousel {
     padding: 
+/* =============================
+   Responsive fix for Before/After Section
+   (Add this at the end of style.css)
+   ============================= */
+
+.before-after-section {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 40px 0;
+  box-sizing: border-box;
+}
+
+.before-after-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.before-after-container h3 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  text-align: center;
+  color: inherit;
+}
+
+.before-after-container .thumbnails {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  max-height: 70vh;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.before-after-container .thumbnails img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.before-after-container .thumbnails img:hover {
+  transform: scale(1.03);
+}
+
+/* Mobile: stack and make each half full width and tall */
+@media (max-width: 768px) {
+  .before-after-section {
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px 0;
+  }
+
+  .before-after-container .thumbnails {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .before-after-container h3 {
+    font-size: 1.6rem;
+  }
+}        
+        
+    
